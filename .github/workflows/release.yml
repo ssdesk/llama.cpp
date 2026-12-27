@@ -412,7 +412,8 @@ jobs:
             -DGGML_CPU_ALL_VARIANTS=ON \
             -DGGML_CUDA=ON \
             -DGGML_CUDA_NCCL=OFF \
-            ${{ env.CMAKE_ARGS }} ${{ matrix.defines }}
+            -DCMAKE_CUDA_ARCHITECTURES=75 \
+            ${{ env.CMAKE_ARGS }} ${{ matrix.defines }}          
           cmake --build build --config Release -j $(nproc)
 
       - name: Pack artifacts
